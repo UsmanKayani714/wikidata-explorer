@@ -1,0 +1,14 @@
+services:
+  web:
+    image: ghcr.io/usmankayani714/wikidata-explorer:${IMAGE_TAG:-latest}
+    ports:
+      - "80:3000"
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
